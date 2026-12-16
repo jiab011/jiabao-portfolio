@@ -5,7 +5,7 @@ window.createGallery = function createGallery({t,button,icon,honors}){
  const groupNames=[t('全部','All'),t('学业与竞赛','Academic'),t('校园工作','Leadership'),t('志愿实践','Service')];
  const certs=[
   ['graduate-leader',t('优秀研究生干部','Outstanding Graduate Student Leader'),t('河北农业大学 · 2025–2026 学年','Hebei Agricultural University · 2025–26'),'2026.12',2],
-  ['scholarship-latest',t('校级学业一等奖学金','First-Class Academic Scholarship'),t('河北农业大学 · 一等奖学金获奖证明','Hebei Agricultural University · Scholarship confirmation'),'2026.11',1],
+  ['scholarship-latest',t('2026学年一等学业奖学金','First-Class Academic Scholarship (2026)'),t('河北农业大学 · 一等奖学金获奖证明','Hebei Agricultural University · Scholarship confirmation'),'2026.11',1],
   [...honors[0],1],
   [...honors[1],1],
   [...honors[2],1],

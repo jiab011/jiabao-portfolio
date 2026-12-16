@@ -62,7 +62,7 @@ const papers=[
  text:t('用层次聚类和自适应轮廓提取，从密集点云中提取树木骨架，用中心线描述枝干走向与分叉关系。','We combine hierarchical clustering with adaptive contour extraction to represent the direction of each branch and the topology of the tree as a network of centerlines.')}
 ];
 const honors=[
- ['scholarship',t('一等学业奖学金','First-Class Academic Scholarship'),t('河北农业大学 · 2024–2025 学年','Hebei Agricultural University · 2024–25'),'2025.12'],
+ ['scholarship',t('2025年一等学业奖学金','First-Class Academic Scholarship (2025)'),t('河北农业大学 · 2024–2025 学年','Hebei Agricultural University · 2024–25'),'2025.12'],
  ['ai',t('数智新技艺赛道一等奖','First Prize, Digital Innovation'),t('第六届河北农业大学大学生网络文化节 · 团队作品《智育链·AI 思政精准赋能平台》','6th University Internet Culture Festival · Team project on AI-assisted education'),'2025.12'],
  ['graduate',t('优秀研究生','Outstanding Graduate Student'),t('河北农业大学 · 2024–2025 学年','Hebei Agricultural University · 2024–25'),'2025.12'],
  ['practice',t('社会实践优秀个人','Outstanding Community Service'),t('河北农业大学 · 暑期社会实践','Summer community service · Hebei Agricultural University'),'2025.10'],

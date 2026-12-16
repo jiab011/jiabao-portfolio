@@ -43,7 +43,6 @@ const html=get('A.html').replace('assets/account.css','assets/public.css')
   .replace(/<script defer src="assets\/account.js"><\/script>/,'')
   .replace('<title>李佳宝 Jiabao Li · 留白</title>','<title>李佳宝 · 三维视觉与人工智能</title>')
   .replace('<meta name="theme-color"', '<meta name="referrer" content="no-referrer">\n<meta name="robots" content="noindex, noarchive">\n<meta name="theme-color"');
-save('index.html',html);
 save('assets/site.js',asset('site.js')
   .replace(/\$\{gallery\?'<button type="button" id="access".*?\}/,'')
   .replace(/window\.jbAccount=window\.startAccount\(.*?;/,''));
@@ -65,7 +64,13 @@ const articleCode=asset('portfolio.js')
   .replace('window.jbAccount?.paper(n+1)','');
 assert(articleCode.includes('href="${pdf[i]}"') && articleCode.includes('href="${pdf[n]}"'));
 save('assets/portfolio.js',articleCode);
-for(const [,key] of html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g))assert(contents.has(key),key);
+const versionedHtml=html.replace(/(src|href)="(assets\/[^"]+\.(?:js|css))"/g,(_,attr,key)=>{
+  assert(contents.has(key),key);
+  const v=createHash('sha256').update(contents.get(key)).digest('hex').slice(0,8);
+  return `${attr}="${key}?v=${v}"`;
+});
+save('index.html',versionedHtml);
+for(const [,key] of versionedHtml.matchAll(/(?:src|href)="(assets\/[^"?]+)(?:\?[^"]*)?"/g))assert(contents.has(key),key);
 for(const [name,value] of contents){
   const file=path.join(output,name);
   fs.mkdirSync(path.dirname(file),{recursive:true});
